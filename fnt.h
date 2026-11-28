@@ -283,7 +283,7 @@ void fnt_layout(fnt_pen_t * p, const char * str) {
 
     switch (uni) {
       case '\n': {
-        p->y += 60;
+        p->y += 70;
         p->x = sx;
         break;
       };
