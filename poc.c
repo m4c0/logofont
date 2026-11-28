@@ -9,7 +9,10 @@
 #include <string.h>
 
 // https://pt.wikipedia.org/wiki/Pangrama
-#define PANGRAM "À noite, vovô Kowalsky vê o ímã cair no pé do pinguim queixoso e vovó põe açúcar no chá de tâmaras do jabuti feliz."
+#define PANGRAM \
+  "À noite, vovô Kowalsky vê o ímã cair\n" \
+  "no pé do pinguim queixoso e vovó põe\n" \
+  "açúcar no chá de tâmaras do jabuti feliz."
 
 #define SWAP(a, b) do { a ^= b; b ^= a; a ^= b; } while (0)
 

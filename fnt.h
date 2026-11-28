@@ -258,6 +258,7 @@ static inline int fnt_is_latin_letter(const char * str) {
   return 0;
 }
 void fnt_layout(fnt_pen_t * p, const char * str) {
+  int sx = p->x;
   for (const char * c = str; *c;) {
     int uni = fnt_decode_utf8(&c);
 
@@ -265,6 +266,11 @@ void fnt_layout(fnt_pen_t * p, const char * str) {
     if ((uni & 0xC0) == 0xC0) uni |= 0x20;
 
     switch (uni) {
+      case '\n': {
+        p->y += 60;
+        p->x = sx;
+        break;
+      };
       case ' ': fnt_space(p); break;
 
       case 'a': fnt_a(p); break;
