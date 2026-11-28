@@ -229,12 +229,12 @@ static void fnt_grave(fnt_pen_t * p) {
   fnt_pen_r(p,  90); fnt_pen_m(p, 15);
 }
 static void fnt_tilde(fnt_pen_t * p) {
-  fnt_pen_r(p,  90); fnt_pen_f(p, 10);
+  fnt_pen_r(p,  90); fnt_pen_f(p, 5);
   fnt_pen_r(p, -90); fnt_pen_f(p, 10);
-  fnt_pen_r(p, -90); fnt_pen_f(p, 10);
+  fnt_pen_r(p, -90); fnt_pen_f(p, 5);
   fnt_pen_r(p,  90); fnt_pen_f(p, 10);
-  fnt_pen_r(p,  90); fnt_pen_f(p, 10);
-  fnt_pen_m(p, -10);
+  fnt_pen_r(p,  90); fnt_pen_f(p, 5);
+  fnt_pen_m(p, -5);
   fnt_pen_r(p, -90); fnt_pen_m(p, 10);
 }
 
