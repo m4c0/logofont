@@ -90,6 +90,16 @@ static void fnt_e(fnt_pen_t * p) {
   fnt_pen_r(p,  90); fnt_pen_f(p, 20);
   fnt_pen_m(p,  10);
 }
+static void fnt_g(fnt_pen_t * p) {
+  fnt_pen_m(p,  20);
+  fnt_pen_f(p, -20);
+  fnt_pen_r(p,  90); fnt_pen_f(p, 30);
+  fnt_pen_r(p, -90); fnt_pen_f(p, 20);
+  fnt_pen_r(p, -90); fnt_pen_f(p, 40);
+  fnt_pen_r(p, -90); fnt_pen_f(p, 20);
+  fnt_pen_r(p, -90); fnt_pen_m(p, 10);
+  fnt_pen_r(p, -90); fnt_pen_m(p, 30);
+}
 static void fnt_i(fnt_pen_t * p) {
   fnt_pen_r(p,  90); fnt_pen_f(p, 30);
   fnt_pen_m(p,  10);
@@ -152,6 +162,15 @@ static void fnt_o(fnt_pen_t * p) {
   fnt_pen_r(p, 90); fnt_pen_f(p, 30);
   fnt_pen_r(p, 90); fnt_pen_m(p, 30);
 }
+static void fnt_q(fnt_pen_t * p) {
+  fnt_pen_m(p, 20);
+  fnt_pen_r(p, 90); fnt_pen_m(p, -10);
+  fnt_pen_f(p, 40);
+  fnt_pen_r(p, 90); fnt_pen_f(p,  20);
+  fnt_pen_r(p, 90); fnt_pen_f(p,  30);
+  fnt_pen_r(p, 90); fnt_pen_f(p,  20);
+  fnt_pen_m(p, 10);
+}
 static void fnt_r(fnt_pen_t * p) {
   fnt_pen_r(p,  90); fnt_pen_f(p, 35);
   fnt_pen_m(p,  -5);
@@ -178,6 +197,14 @@ static void fnt_t(fnt_pen_t * p) {
   fnt_pen_m(p,  15);
   fnt_pen_r(p, -90); fnt_pen_m(p, 30);
   fnt_pen_r(p, 90);
+}
+static void fnt_u(fnt_pen_t * p) {
+  fnt_pen_r(p,  90); fnt_pen_m(p, 30);
+  fnt_pen_f(p, -30);
+  fnt_pen_r(p, -90); fnt_pen_f(p, 20);
+  fnt_pen_r(p,  90); fnt_pen_f(p, 30);
+  fnt_pen_m(p, -30);
+  fnt_pen_r(p, -90); fnt_pen_m(p, 10);
 }
 static void fnt_v(fnt_pen_t * p) {
   fnt_pen_r(p,  90); fnt_pen_m(p, 30);
@@ -292,6 +319,7 @@ void fnt_layout(fnt_pen_t * p, const char * str) {
       case 'a': fnt_a(p); break;
       case 'c': fnt_c(p); break;
       case 'e': fnt_e(p); break;
+      case 'g': fnt_g(p); break;
       case 'i': {
         if (fnt_is_latin_letter(c)) {
           fnt_i(p);
@@ -312,9 +340,11 @@ void fnt_layout(fnt_pen_t * p, const char * str) {
       case 'n': fnt_n(p); break;
       case 'o': fnt_o(p); break;
       case 'p': fnt_p(p); break;
+      case 'q': fnt_q(p); break;
       case 'r': fnt_r(p); break;
       case 's': fnt_s(p); break;
       case 't': fnt_t(p); break;
+      case 'u': fnt_u(p); break;
       case 'v': fnt_v(p); break;
 
       case '0': fnt_0(p); break;
