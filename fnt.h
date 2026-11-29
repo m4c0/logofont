@@ -356,6 +356,14 @@ static void fnt_tilde(fnt_pen_t * p) {
   fnt_pen_r(p, -90); fnt_pen_m(p, 10);
 }
 
+static void fnt_invalid(fnt_pen_t * p) {
+  fnt_pen_f(p, 10);
+  fnt_pen_r(p, 90); fnt_pen_f(p, 10);
+  fnt_pen_r(p, 90); fnt_pen_f(p, 10);
+  fnt_pen_r(p, 90); fnt_pen_f(p, 10);
+  fnt_pen_r(p, 90); fnt_pen_m(p, 20);
+}
+
 static int fnt_decode_utf8(const char ** str) {
   unsigned char a = *(*str)++;
   if ((a & 0x80) == 0) return a;
@@ -400,6 +408,8 @@ void fnt_layout(fnt_pen_t * p, const char * str) {
     if ((uni & 0xC0) == 0xC0) uni |= 0x20;
 
     switch (uni) {
+      default: fnt_invalid(p); break;
+
       case '\n': {
         p->y += 70;
         p->x = sx;
