@@ -224,6 +224,13 @@ static void fnt_v(fnt_pen_t * p) {
   fnt_pen_r(p, -90); fnt_pen_m(p, 10);
 }
 
+static void fnt_c_cedil(fnt_pen_t * p) {
+  fnt_c(p);
+  fnt_pen_m(p, -20);
+  fnt_comma(p);
+  fnt_pen_m(p, 5);
+}
+
 static void fnt_comp_in(fnt_pen_t * p) {
   fnt_pen_m(p, -30);
   fnt_pen_r(p,  90); fnt_pen_m(p, 40);
@@ -364,6 +371,7 @@ void fnt_layout(fnt_pen_t * p, const char * str) {
       case 0xe1: FNT_COMP(p, fnt_a, fnt_acute, 0); break;
       case 0xe2: FNT_COMP(p, fnt_a, fnt_circ,  0); break;
       case 0xe3: FNT_COMP(p, fnt_a, fnt_tilde, 0); break;
+      case 0xe7: fnt_c_cedil(p); break;
       case 0xe8: FNT_COMP(p, fnt_e, fnt_grave, 0); break;
       case 0xe9: FNT_COMP(p, fnt_e, fnt_acute, 0); break;
       case 0xea: FNT_COMP(p, fnt_e, fnt_circ,  0); break;
