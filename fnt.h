@@ -43,6 +43,11 @@ static void fnt_space(fnt_pen_t * p) {
   fnt_pen_m(p, 20);
 }
 
+static void fnt_period(fnt_pen_t * p) {
+  fnt_pen_f(p, 0);
+  fnt_pen_m(p, 10);
+}
+
 static void fnt_comma(fnt_pen_t * p) {
   fnt_pen_m(p,  5);
   fnt_pen_r(p, -90); fnt_pen_f(p, 10);
@@ -81,6 +86,15 @@ static void fnt_a(fnt_pen_t * p) {
   fnt_pen_r(p, -90); fnt_pen_m(p, 20);
   fnt_pen_r(p,  90); fnt_pen_m(p, 10);
 }
+static void fnt_b(fnt_pen_t * p) {
+  fnt_pen_r(p,  90); fnt_pen_f(p, 30);
+  fnt_pen_r(p, -90); fnt_pen_f(p, 20);
+  fnt_pen_r(p, -90); fnt_pen_f(p, 30);
+  fnt_pen_r(p, -90); fnt_pen_f(p, 20);
+  fnt_pen_r(p, -90); fnt_pen_f(p, 40);
+  fnt_pen_m(p, -40);
+  fnt_pen_r(p, -90); fnt_pen_m(p, 30);
+}
 static void fnt_c(fnt_pen_t * p) {
   fnt_pen_f(p,  15);
   fnt_pen_m(p, -15);
@@ -107,6 +121,13 @@ static void fnt_g(fnt_pen_t * p) {
   fnt_pen_r(p, -90); fnt_pen_f(p, 20);
   fnt_pen_r(p, -90); fnt_pen_m(p, 10);
   fnt_pen_r(p, -90); fnt_pen_m(p, 30);
+}
+static void fnt_h(fnt_pen_t * p) {
+  fnt_pen_r(p,  90); fnt_pen_f(p, 40);
+  fnt_pen_m(p, -10);
+  fnt_pen_r(p, -90); fnt_pen_f(p, 15);
+  fnt_pen_r(p, -90); fnt_pen_f(p, 30);
+  fnt_pen_r(p,  90); fnt_pen_m(p, 10);
 }
 static void fnt_i(fnt_pen_t * p) {
   fnt_pen_r(p,  90); fnt_pen_f(p, 30);
@@ -332,14 +353,17 @@ void fnt_layout(fnt_pen_t * p, const char * str) {
       case ' ': fnt_space(p); break;
 
       case ',': fnt_comma(p); break;
+      case '.': fnt_period(p); break;
 
       case '0': fnt_0(p); break;
       case '1': fnt_1(p); break;
 
       case 'a': fnt_a(p); break;
+      case 'b': fnt_b(p); break;
       case 'c': fnt_c(p); break;
       case 'e': fnt_e(p); break;
       case 'g': fnt_g(p); break;
+      case 'h': fnt_h(p); break;
       case 'i': {
         if (fnt_is_latin_letter(c)) {
           fnt_i(p);
