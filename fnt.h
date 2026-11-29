@@ -43,6 +43,14 @@ static void fnt_space(fnt_pen_t * p) {
   fnt_pen_m(p, 20);
 }
 
+static void fnt_comma(fnt_pen_t * p) {
+  fnt_pen_m(p,  5);
+  fnt_pen_r(p, -90); fnt_pen_f(p, 10);
+  fnt_pen_r(p, -90); fnt_pen_f(p,  5);
+  fnt_pen_r(p, -90); fnt_pen_m(p, 10);
+  fnt_pen_r(p, -90); fnt_pen_m(p, 15);
+}
+
 static void fnt_0(fnt_pen_t * p) {
   fnt_pen_f(p, 20);
   fnt_pen_r(p, 90); fnt_pen_f(p, 40);
@@ -316,6 +324,11 @@ void fnt_layout(fnt_pen_t * p, const char * str) {
       };
       case ' ': fnt_space(p); break;
 
+      case ',': fnt_comma(p); break;
+
+      case '0': fnt_0(p); break;
+      case '1': fnt_1(p); break;
+
       case 'a': fnt_a(p); break;
       case 'c': fnt_c(p); break;
       case 'e': fnt_e(p); break;
@@ -346,9 +359,6 @@ void fnt_layout(fnt_pen_t * p, const char * str) {
       case 't': fnt_t(p); break;
       case 'u': fnt_u(p); break;
       case 'v': fnt_v(p); break;
-
-      case '0': fnt_0(p); break;
-      case '1': fnt_1(p); break;
 
       case 0xe0: FNT_COMP(p, fnt_a, fnt_grave, 0); break;
       case 0xe1: FNT_COMP(p, fnt_a, fnt_acute, 0); break;
