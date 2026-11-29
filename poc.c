@@ -73,9 +73,6 @@ static void bmp_blip(struct bmp_s * bmp, int x, int y) {
   }
 }
 static void bmp_line(void * bmp, int x1, int y1, int x2, int y2) {
-  if (x1 > x2) SWAP(x1, x2);
-  if (y1 > y2) SWAP(y1, y2);
-
   int dx = x2 - x1;
   int dy = y2 - y1;
 
@@ -84,12 +81,22 @@ static void bmp_line(void * bmp, int x1, int y1, int x2, int y2) {
     return;
   }
 
-  if (dx > dy) {
+  if (abs(dx) > abs(dy)) {
+    if (x1 > x2) {
+      SWAP(x1, x2);
+      SWAP(y1, y2);
+    }
+
     for (int x = x1; x <= x2; x++) {
       int y = y1 + (x - x1) * dy / dx;
       bmp_blip(bmp, x, y);
     }
   } else {
+    if (y1 > y2) {
+      SWAP(x1, x2);
+      SWAP(y1, y2);
+    }
+
     for (int y = y1; y <= y2; y++) {
       int x = x1 + (y - y1) * dx / dy;
       bmp_blip(bmp, x, y);
