@@ -179,6 +179,16 @@ static void fnt_j(fnt_pen_t * p) {
   fnt_pen_r(p, -90); fnt_pen_m(p, 10);
   fnt_pen_r(p, -90); fnt_pen_m(p, 15);
 }
+static void fnt_k(fnt_pen_t * p) {
+  fnt_pen_r(p,  90); fnt_pen_f(p, 40);
+  fnt_pen_m(p, -20);
+  fnt_pen_r(p, -90); fnt_pen_f(p, 15);
+  fnt_pen_r(p,  90); fnt_pen_f(p, 10);
+  fnt_pen_m(p, -10);
+  fnt_pen_r(p, -90); fnt_pen_f(p, 05);
+  fnt_pen_r(p, -90); fnt_pen_f(p, 20);
+  fnt_pen_r(p,  90); fnt_pen_m(p, 10);
+}
 static void fnt_l(fnt_pen_t * p) {
   fnt_pen_r(p,  90); fnt_pen_m(p, 40);
   fnt_pen_f(p, -40);
@@ -291,6 +301,16 @@ static void fnt_x(fnt_pen_t * p) {
   fnt_pen_r(p,  146); fnt_pen_m(p, 30);
   fnt_pen_r(p,  146); fnt_pen_f(p, 36);
   fnt_pen_r(p,  124); fnt_pen_m(p, 30);
+}
+static void fnt_y(fnt_pen_t * p) {
+  fnt_pen_r(p,  90); fnt_pen_m(p, 30);
+  fnt_pen_f(p, -30);
+  fnt_pen_r(p, -90); fnt_pen_f(p, 20);
+  fnt_pen_r(p,  90); fnt_pen_m(p, 30);
+  fnt_pen_f(p, -40);
+  fnt_pen_r(p,  90); fnt_pen_f(p, 20);
+  fnt_pen_r(p, -90); fnt_pen_m(p, 10);
+  fnt_pen_r(p, -90); fnt_pen_m(p, 30);
 }
 static void fnt_z(fnt_pen_t * p) {
   fnt_pen_r(p,   90); fnt_pen_m(p, 30);
@@ -440,6 +460,7 @@ void fnt_layout(fnt_pen_t * p, const char * str) {
         break;
       }
       case 'j': fnt_j(p); break;
+      case 'k': fnt_k(p); break;
       case 'l': {
         if (fnt_is_latin_letter(c)) {
           fnt_l(p);
@@ -460,6 +481,7 @@ void fnt_layout(fnt_pen_t * p, const char * str) {
       case 'v': fnt_v(p); break;
       case 'w': fnt_w(p); break;
       case 'x': fnt_x(p); break;
+      case 'y': fnt_y(p); break;
       case 'z': fnt_z(p); break;
 
       case 0xe0: FNT_COMP(p, fnt_a, fnt_grave, 0); break;
