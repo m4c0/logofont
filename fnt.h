@@ -365,6 +365,9 @@ void fnt_layout(fnt_pen_t * p, const char * str) {
       case 0xf3: FNT_COMP(p, fnt_o, fnt_acute, 0); break;
       case 0xf4: FNT_COMP(p, fnt_o, fnt_circ,  0); break;
       case 0xf5: FNT_COMP(p, fnt_o, fnt_tilde, 0); break;
+      case 0xf9: FNT_COMP(p, fnt_u, fnt_grave, 0); break;
+      case 0xfa: FNT_COMP(p, fnt_u, fnt_acute, 0); break;
+      case 0xfb: FNT_COMP(p, fnt_u, fnt_circ,  0); break;
     }
   }
 }
