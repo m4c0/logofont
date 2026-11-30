@@ -419,8 +419,7 @@ static inline int fnt_is_latin_letter(const char * str) {
 
   return 0;
 }
-void fnt_layout(fnt_pen_t * p, const char * str) {
-  int sx = p->x;
+const char * fnt_layout_line(fnt_pen_t * p, const char * str) {
   for (const char * c = str; *c;) {
     int uni = fnt_decode_utf8(&c);
 
@@ -430,11 +429,8 @@ void fnt_layout(fnt_pen_t * p, const char * str) {
     switch (uni) {
       default: fnt_invalid(p); break;
 
-      case '\n': {
-        p->y += 70;
-        p->x = sx;
-        break;
-      };
+      case '\n': return c;
+
       case ' ': fnt_space(p); break;
 
       case ',': fnt_comma(p); break;
@@ -505,6 +501,16 @@ void fnt_layout(fnt_pen_t * p, const char * str) {
       case 0xfb: FNT_COMP(p, fnt_u, fnt_circ,  0); break;
     }
   }
+
+  return 0;
+}
+void fnt_layout(fnt_pen_t * p, const char * str) {
+  int sx = p->x;
+  while (str) {
+    str = fnt_layout_line(p, str);
+    p->y += 70;
+    p->x = sx;
+  } 
 }
 
 static void fnt_metrics_fn(void * ptr, int x1, int y1, int x2, int y2) {
