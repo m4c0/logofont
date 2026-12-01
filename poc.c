@@ -119,6 +119,8 @@ int main(int argc, char ** argv) {
 
   fnt_metrics_t m;
   fnt_metrics(&m, str, PAGE_W);
+
+  // This makes pages *up to* PAGE_W
   int w = 40 + m.max_x - m.min_x;
   int h = 40 + m.max_y - m.min_y;
 
