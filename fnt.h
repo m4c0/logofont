@@ -524,7 +524,11 @@ void fnt_layout(fnt_pen_t * p, const char * str, int max_x) {
     }
 
     switch (fnt_layout_strong(p, &str)) {
-      case -1: return;
+      case -1: {
+        p->y += 70;
+        p->x = sx;
+        return;
+      }
       case 0: {
         p->y += 70;
         p->x = sx;
@@ -559,6 +563,8 @@ void fnt_metrics(fnt_metrics_t * m, const char * str, int page_w) {
     .ptr  = m,
   };
   fnt_layout(&p, str, page_w);
+
+  fnt_metrics_fn(m, p.x, p.y, p.x, p.y);
 }
 
 #endif
