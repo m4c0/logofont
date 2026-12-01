@@ -10,9 +10,11 @@
 
 // https://pt.wikipedia.org/wiki/Pangrama
 #define PANGRAM \
-  "À noite, vovô Kowalsky vê o ímã cair\n" \
-  "no pé do pinguim queixoso e vovó põe\n" \
+  "À noite, vovô Kowalsky vê o ímã cair " \
+  "no pé do pinguim queixoso e vovó põe " \
   "açúcar no chá de tâmaras do jabuti feliz."
+
+#define PAGE_W (512 - 40)
 
 #define SWAP(a, b) do { a ^= b; b ^= a; a ^= b; } while (0)
 
@@ -112,11 +114,11 @@ int main(int argc, char ** argv) {
   const char * str = argc == 2 ? argv[1] : PANGRAM;
 
   fnt_pen_t p = { .line = dummy };
-  fnt_layout(&p, str);
+  fnt_layout(&p, str, -1);
   printf("line count: %d\n", count);
 
   fnt_metrics_t m;
-  fnt_metrics(&m, str);
+  fnt_metrics(&m, str, PAGE_W);
   int w = 40 + m.max_x - m.min_x;
   int h = 40 + m.max_y - m.min_y;
 
@@ -134,7 +136,7 @@ int main(int argc, char ** argv) {
     .x    = 20 - m.min_x,
     .y    = 20 - m.min_y,
   };
-  fnt_layout(&p, str);
+  fnt_layout(&p, str, 20 + PAGE_W);
 
   bmp_write(&bmp);
 }

@@ -15,8 +15,8 @@ typedef struct fnt_pen_s {
   int angle;
 } fnt_pen_t;
 
-void fnt_layout(fnt_pen_t * pen, const char * str);
-void fnt_metrics(fnt_metrics_t * m, const char * str);
+void fnt_layout(fnt_pen_t * pen, const char * str, int max_x);
+void fnt_metrics(fnt_metrics_t * m, const char * str, int page_w);
 
 #ifdef FNT_IMPLEMENTATION
 #include <math.h>
@@ -504,9 +504,25 @@ static int fnt_layout_strong(fnt_pen_t * p, const char ** str) {
 
   return -1;
 }
-void fnt_layout(fnt_pen_t * p, const char * str) {
+static void fnt_dummy(void * bmp, int x1, int y1, int x2, int y2) {}
+void fnt_layout(fnt_pen_t * p, const char * str, int max_x) {
   int sx = p->x;
   while (*str) {
+    if (max_x > 0) {
+      const char * next = str;
+
+      fnt_pen_t tmp_p = *p;
+      tmp_p.line = fnt_dummy;
+
+      fnt_layout_strong(&tmp_p, &next);
+
+      if (next != str && tmp_p.x >= max_x) {
+        p->y += 70;
+        p->x = sx;
+        continue;
+      }
+    }
+
     switch (fnt_layout_strong(p, &str)) {
       case -1: return;
       case 0: {
@@ -535,14 +551,14 @@ static void fnt_metrics_fn(void * ptr, int x1, int y1, int x2, int y2) {
   if (y1 > m->max_y) m->max_y = y1;
   if (y2 > m->max_y) m->max_y = y2;
 }
-void fnt_metrics(fnt_metrics_t * m, const char * str) {
+void fnt_metrics(fnt_metrics_t * m, const char * str, int page_w) {
   *m = (fnt_metrics_t){0};
 
   fnt_pen_t p = {
     .line = fnt_metrics_fn,
     .ptr  = m,
   };
-  fnt_layout(&p, str);
+  fnt_layout(&p, str, page_w);
 }
 
 #endif
