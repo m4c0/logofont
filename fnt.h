@@ -399,7 +399,7 @@ static int fnt_decode_utf8(const char ** str) {
     n = 3;
     a &= ~0xF8;
   } else {
-    return 0;
+    return 0xFFFD;
   }
 
   int res = a;
@@ -419,9 +419,9 @@ static inline int fnt_is_latin_letter(const char * str) {
 
   return 0;
 }
-const char * fnt_layout_line(fnt_pen_t * p, const char * str) {
-  for (const char * c = str; *c;) {
-    int uni = fnt_decode_utf8(&c);
+static int fnt_layout_strong(fnt_pen_t * p, const char ** str) {
+  while (*str) {
+    int uni = fnt_decode_utf8(str);
 
     if (uni >= 'A' && uni <= 'Z') uni |= 0x20;
     if ((uni & 0xC0) == 0xC0) uni |= 0x20;
@@ -429,9 +429,9 @@ const char * fnt_layout_line(fnt_pen_t * p, const char * str) {
     switch (uni) {
       default: fnt_invalid(p); break;
 
-      case '\n': return c;
-
-      case ' ': fnt_space(p); break;
+      case 0:    return -1;
+      case '\n': return 0;
+      case ' ':  return 1;
 
       case ',': fnt_comma(p); break;
       case '.': fnt_period(p); break;
@@ -448,7 +448,7 @@ const char * fnt_layout_line(fnt_pen_t * p, const char * str) {
       case 'g': fnt_g(p); break;
       case 'h': fnt_h(p); break;
       case 'i': {
-        if (fnt_is_latin_letter(c)) {
+        if (fnt_is_latin_letter(*str)) {
           fnt_i(p);
         } else {
           fnt_i_eow(p);
@@ -458,7 +458,7 @@ const char * fnt_layout_line(fnt_pen_t * p, const char * str) {
       case 'j': fnt_j(p); break;
       case 'k': fnt_k(p); break;
       case 'l': {
-        if (fnt_is_latin_letter(c)) {
+        if (fnt_is_latin_letter(*str)) {
           fnt_l(p);
         } else {
           fnt_l_eow(p);
@@ -502,14 +502,23 @@ const char * fnt_layout_line(fnt_pen_t * p, const char * str) {
     }
   }
 
-  return 0;
+  return -1;
 }
 void fnt_layout(fnt_pen_t * p, const char * str) {
   int sx = p->x;
-  while (str) {
-    str = fnt_layout_line(p, str);
-    p->y += 70;
-    p->x = sx;
+  while (*str) {
+    switch (fnt_layout_strong(p, &str)) {
+      case -1: return;
+      case 0: {
+        p->y += 70;
+        p->x = sx;
+        break;
+      }
+      case 1: {
+        fnt_space(p);
+        break;
+      }
+    }
   } 
 }
 
