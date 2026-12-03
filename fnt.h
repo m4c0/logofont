@@ -543,6 +543,8 @@ static int fnt_layout_strong(fnt_pen_t * p, const char ** str) {
       case 'y': fnt_y(p); break;
       case 'z': fnt_z(p); break;
 
+      case 0xa0: fnt_space(p); break; // non-breaking space
+
       case 0xe0: FNT_COMP(p, fnt_a, fnt_grave, 0); break;
       case 0xe1: FNT_COMP(p, fnt_a, fnt_acute, 0); break;
       case 0xe2: FNT_COMP(p, fnt_a, fnt_circ,  0); break;
