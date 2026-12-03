@@ -139,7 +139,7 @@ int main(int argc, char ** argv) {
     .x    = 20 - m.min_x,
     .y    = 20 - m.min_y,
   };
-  fnt_layout(&p, str, 20 + PAGE_W);
+  fnt_layout(&p, str, 20 - m.min_x + PAGE_W);
 
   bmp_write(&bmp);
 }

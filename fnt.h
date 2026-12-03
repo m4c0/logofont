@@ -556,11 +556,7 @@ void fnt_layout(fnt_pen_t * p, const char * str, int max_x) {
     }
 
     switch (fnt_layout_strong(p, &str)) {
-      case -1: {
-        p->y += 70;
-        p->x = sx;
-        return;
-      }
+      case -1: return;
       case 0: {
         p->y += 70;
         p->x = sx;
