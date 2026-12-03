@@ -376,10 +376,9 @@ static void fnt_comp_out(fnt_pen_t * p) {
 
 static void fnt_acute(fnt_pen_t * p) {
   fnt_pen_m(p,   5);
-  fnt_pen_r(p,  90); fnt_pen_f(p, 5);
-  fnt_pen_r(p, -90); fnt_pen_f(p, 10);
-  fnt_pen_r(p, -90); fnt_pen_m(p, 5);
-  fnt_pen_r(p,  90); fnt_pen_m(p, 15);
+  fnt_pen_r(p,  30); fnt_pen_f(p, 12);
+  fnt_pen_m(p, -12);
+  fnt_pen_r(p, -30); fnt_pen_m(p, 25);
 }
 static void fnt_circ(fnt_pen_t * p) {
   fnt_pen_m(p,   5);
@@ -389,11 +388,10 @@ static void fnt_circ(fnt_pen_t * p) {
   fnt_pen_r(p,  90); fnt_pen_m(p, 15);
 }
 static void fnt_grave(fnt_pen_t * p) {
-  fnt_pen_m(p,   5);
-  fnt_pen_r(p,  90); fnt_pen_m(p, 5);
-  fnt_pen_r(p, -90); fnt_pen_f(p, 10);
-  fnt_pen_r(p, -90); fnt_pen_f(p, 5);
-  fnt_pen_r(p,  90); fnt_pen_m(p, 15);
+  fnt_pen_m(p,  15);
+  fnt_pen_r(p, -30); fnt_pen_f(p, -12);
+  fnt_pen_m(p,  12);
+  fnt_pen_r(p,  30); fnt_pen_m(p,  15);
 }
 static void fnt_tilde(fnt_pen_t * p) {
   fnt_pen_r(p,  90); fnt_pen_f(p, 5);
