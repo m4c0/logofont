@@ -102,7 +102,7 @@ static void fnt_4(fnt_pen_t * p) {
   fnt_pen_m(p,  -5);
   fnt_pen_r(p,  90); fnt_pen_m(p, 20);
   fnt_pen_f(p, -40);
-  fnt_pen_r(p, -90); fnt_pen_m(p, 10);
+  fnt_pen_r(p, -90); fnt_pen_m(p, 15);
 }
 
 static void fnt_a(fnt_pen_t * p) {
