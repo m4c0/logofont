@@ -12,7 +12,8 @@
 #define PANGRAM \
   "À noite, vovô Kowalsky vê o ímã cair " \
   "no pé do pinguim queixoso e vovó põe " \
-  "açúcar no chá de tâmaras do jabuti feliz."
+  "açúcar no chá de tâmaras do jabuti feliz." \
+  " 0123456789"
 
 #define PAGE_W (512 - 40)
 
