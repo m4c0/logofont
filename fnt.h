@@ -134,6 +134,26 @@ static void fnt_7(fnt_pen_t * p) {
   fnt_pen_r(p, -90); fnt_pen_f(p, 20);
   fnt_pen_r(p,  90); fnt_pen_m(p, 14);
 }
+static void fnt_8(fnt_pen_t * p) {
+  fnt_pen_f(p,  20);
+  fnt_pen_r(p,  90); fnt_pen_f(p, 20);
+  fnt_pen_r(p,  90); fnt_pen_f(p, 20);
+  fnt_pen_r(p, -90); fnt_pen_f(p, 20);
+  fnt_pen_r(p, -90); fnt_pen_f(p, 20);
+  fnt_pen_r(p, -90); fnt_pen_f(p, 20);
+  fnt_pen_r(p, -90); fnt_pen_m(p, 20);
+  fnt_pen_r(p,  90); fnt_pen_f(p, 20);
+  fnt_pen_r(p,  90); fnt_pen_m(p, 30);
+}
+static void fnt_9(fnt_pen_t * p) {
+  fnt_pen_f(p,  20);
+  fnt_pen_r(p,  90); fnt_pen_f(p, 40);
+  fnt_pen_r(p,  90); fnt_pen_f(p, 20);
+  fnt_pen_r(p,  90); fnt_pen_f(p, 20);
+  fnt_pen_r(p,  90); fnt_pen_f(p, 20);
+  fnt_pen_r(p, -90); fnt_pen_m(p, 20);
+  fnt_pen_r(p,  90); fnt_pen_m(p, 10);
+}
 
 static void fnt_a(fnt_pen_t * p) {
   fnt_pen_r(p,  90); fnt_pen_m(p, 30);
@@ -501,6 +521,8 @@ static int fnt_layout_strong(fnt_pen_t * p, const char ** str) {
       case '5': fnt_5(p); break;
       case '6': fnt_6(p); break;
       case '7': fnt_7(p); break;
+      case '8': fnt_8(p); break;
+      case '9': fnt_9(p); break;
 
       case 'a': fnt_a(p); break;
       case 'b': fnt_b(p); break;
