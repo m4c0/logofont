@@ -16,9 +16,27 @@ typedef struct fnt_pen_s {
   int angle;
 } fnt_pen_t;
 
+/// Initializes `pen` with the line callback `fn` and user pointer `ptr`,
+/// setting its position and angle to zero.
 void fnt_pen_new(fnt_pen_t * pen, fnt_pen_fn_t fn, void * ptr);
 
+/// Lays out `str` from the pen's current position, advancing the pen and
+/// calling its line callback for each drawn stroke.
+///
+/// - Wrapping: When `max_x > 0`, text up to the next space, newline, or
+///   end of string is measured before drawing. If that segment ends at or
+///   past `max_x` and the pen has moved from the starting X position, the
+///   pen wraps before drawing the segment; a segment that still overflows
+///   after wrapping is drawn past `max_x`.
+/// - Newlines: Advance Y by 70 and reset X to the starting position.
+/// - Spaces: Advance the pen by 20 without invoking the line callback.
+/// - Other characters: Render one glyph; unsupported input renders an
+///   invalid-character glyph.
 void fnt_layout(fnt_pen_t * pen, const char * str, int max_x);
+
+/// Computes the extents of `str` laid out with the given page width,
+/// zeroing `m` first and storing the minimum and maximum coordinates of
+/// rendered stroke endpoints and the pen's final position.
 void fnt_metrics(fnt_metrics_t * m, const char * str, int page_w);
 
 #ifdef FNT_IMPLEMENTATION
