@@ -51,6 +51,14 @@ static inline void fnt_pen_rm(fnt_pen_t * p, int d) {
   fnt_pen_r(p, -90); fnt_pen_m(p, d);
 }
 
+#define F(x)  fnt_pen_f(p, x)
+#define LF(x) fnt_pen_lf(p, x)
+#define LM(x) fnt_pen_lm(p, x)
+#define M(x)  fnt_pen_m(p, x)
+#define R(x)  fnt_pen_r(p, x)
+#define RF(x) fnt_pen_rf(p, x)
+#define RM(x) fnt_pen_rm(p, x)
+
 static void fnt_space(fnt_pen_t * p) {
   fnt_pen_m(p, 20);
 }
@@ -177,48 +185,19 @@ static void fnt_eq(fnt_pen_t * p) {
 }
 
 static void fnt_a_uc(fnt_pen_t * p) {
-  fnt_pen_r(p,  90); fnt_pen_f(p, 40);
-  fnt_pen_r(p, -90); fnt_pen_f(p, 20);
-  fnt_pen_r(p, -90); fnt_pen_f(p, 40);
-  fnt_pen_m(p, -20);
-  fnt_pen_r(p, -90); fnt_pen_f(p, 20);
-  fnt_pen_r(p,  90); fnt_pen_m(p, 20);
-  fnt_pen_r(p,  90); fnt_pen_m(p, 30);
+  LF(40); RF(20); RF(40); M(-20); RF(20); LM(20); LM(30);
 }
 static void fnt_e_uc(fnt_pen_t * p) {
-  fnt_pen_lf(p, 40);
-  fnt_pen_rf(p, 20);
-  fnt_pen_m(p, -20);
-  fnt_pen_rm(p, 20);
-  fnt_pen_lf(p, 15);
-  fnt_pen_m(p, -15);
-  fnt_pen_rm(p, 20);
-  fnt_pen_lf(p, 20);
-  fnt_pen_m(p, 10);
+  LF(40); RF(20); M(-20); RM(20); LF(15); M(-15); RM(20); LF(20); M(10);
 }
 static void fnt_i_uc(fnt_pen_t * p) {
-  fnt_pen_f(p, 10);
-  fnt_pen_m(p, -5);
-  fnt_pen_lf(p, 40);
-  fnt_pen_rm(p, -5);
-  fnt_pen_f(p, 10);
-  fnt_pen_rm(p, 40);
-  fnt_pen_lm(p, 10);
+  F(10); M(-5); LF(40); RM(-5); F(10); RM(40); LM(10);
 }
 static void fnt_o_uc(fnt_pen_t * p) {
-  fnt_pen_f(p, 20);
-  fnt_pen_r(p, 90); fnt_pen_f(p, 40);
-  fnt_pen_r(p, 90); fnt_pen_f(p, 20);
-  fnt_pen_r(p, 90); fnt_pen_f(p, 40);
-  fnt_pen_r(p, 90); fnt_pen_m(p, 30);
+  F(20); LF(40); LF(20); LF(40); LM(30);
 }
 static void fnt_u_uc(fnt_pen_t * p) {
-  fnt_pen_lm(p, 40);
-  fnt_pen_f(p, -40);
-  fnt_pen_rf(p, 20);
-  fnt_pen_lf(p, 40);
-  fnt_pen_m(p, -40);
-  fnt_pen_rm(p, 10);
+  LM(40); F(-40); RF(20); LF(40); M(-40); RM(10);
 }
 
 static void fnt_a(fnt_pen_t * p) {
@@ -526,6 +505,14 @@ static void fnt_invalid(fnt_pen_t * p) {
   fnt_pen_r(p, 90); fnt_pen_f(p, 10);
   fnt_pen_r(p, 90); fnt_pen_m(p, 20);
 }
+
+#undef F
+#undef LF
+#undef LM
+#undef M
+#undef R
+#undef RF
+#undef RM
 
 static int fnt_decode_utf8(const char ** str) {
   unsigned char a = *(*str)++;
