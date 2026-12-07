@@ -1,6 +1,51 @@
 #ifndef FNT_H
 #define FNT_H
 
+// Hand-crafted font layout/painter.
+// 
+// All you need is a function capable of drawing lines and <math.h>.
+//
+// The layout function will only give how a line. The width of the line or how
+// corners are drawed is up to you. Please consider this whenever calculating
+// any text metrics.
+//
+// Each character measures about 20 points wide and 40 points tall. Some
+// larger (like 'm' being 30p wide) some narrower ('i' when end of word
+// measures zero).
+//
+// Line height is set to 70 currently. You should expect certain characters
+// (like lowercase 'g') to have a descent of 10 points.
+//
+// Example usage:
+//
+//   #define PAGE_WIDTH 1000
+//   #define PADDING 20
+//
+//   static void draw_line(void * data, int x1, int y1, int x2, int y2) {
+//     // draw a line from (x1,y1) to (x2,y2) inclusive
+//   }
+//   static void * create_drawing_context_from_string(const char * str) {
+//      fnt_metrics_t m;
+//      fnt_metrics(&m, str, PAGE_WIDTH);
+//
+//      // This makes pages *up to* PAGE_WIDTH
+//      int width = 2 * PADDING + m.max_x - m.min_x;
+//      int height = 2 * PADDING + m.max_y - m.min_y;
+//
+//      void * data = allocate_drawing_context(width, height);
+//
+//      fnt_pen_t p;
+//      fnt_pen_new(&p, &drawline, data);
+//
+//      p.x = PADDING - m.min_x;
+//      p.y = PADDING - m.min_y;
+//
+//      int max_x = p.x + PAGE_WIDTH
+//      fnt_layout(&p, str, max_x);
+//
+//      return data;
+//   }
+
 typedef struct fnt_metrics_s {
   int min_x, min_y;
   int max_x, max_y;
