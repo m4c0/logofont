@@ -6,8 +6,9 @@ typedef struct fnt_metrics_s {
   int max_x, max_y;
 } fnt_metrics_t;
 
+typedef void (*fnt_pen_fn_t)(void * ptr, int x1, int y1, int x2, int y2);
 typedef struct fnt_pen_s {
-  void (*line)(void * ptr, int x1, int y1, int x2, int y2);
+  fnt_pen_fn_t line;
   void * ptr;
 
   double x;
@@ -15,11 +16,20 @@ typedef struct fnt_pen_s {
   int angle;
 } fnt_pen_t;
 
+void fnt_pen_new(fnt_pen_t * pen, fnt_pen_fn_t fn, void * ptr);
+
 void fnt_layout(fnt_pen_t * pen, const char * str, int max_x);
 void fnt_metrics(fnt_metrics_t * m, const char * str, int page_w);
 
 #ifdef FNT_IMPLEMENTATION
 #include <math.h>
+
+void fnt_pen_new(fnt_pen_t * pen, fnt_pen_fn_t fn, void * ptr) {
+  *pen = (fnt_pen_t) {
+    .line = fn,
+    .ptr  = ptr,
+  };
+}
 
 static inline double fnt_d2r(double a) {
   return (a * 3.141592658979323) / 180.;
@@ -709,6 +719,8 @@ void fnt_metrics(fnt_metrics_t * m, const char * str, int page_w) {
   };
   fnt_layout(&p, str, page_w);
 
+  // Adds the pen final position. This covers cases of strings ending with
+  // non-drawing movements like new-lines.
   fnt_metrics_fn(m, p.x, p.y, p.x, p.y);
 }
 
