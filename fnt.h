@@ -664,7 +664,8 @@ void fnt_layout(fnt_pen_t * p, const char * str, int max_x) {
 
       fnt_layout_strong(&tmp_p, &next);
 
-      if (next != str && tmp_p.x >= max_x) {
+      // Did we advance AND it overflows AND we are not at the start of line
+      if (next != str && tmp_p.x >= max_x && (int)p->x != sx) {
         p->y += 70;
         p->x = sx;
         continue;
