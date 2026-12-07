@@ -3,11 +3,13 @@
 
 // Hand-crafted font layout/painter.
 // 
-// All you need is a function capable of drawing lines and <math.h>.
+// All you need is a function capable of drawing lines and <math.h> (some
+// platforms might require a "-lm" while linking.
 //
-// The layout function will only give how a line. The width of the line or how
-// corners are drawed is up to you. Please consider this whenever calculating
-// any text metrics.
+// The layout function only emits line segments through a callback. Stroke
+// width, line caps, joins, antialiasing, rasterisation, etc are entirely up
+// to the caller. Please consider this whenever calculating any text metrics
+// as well.
 //
 // Each character measures about 20 points wide and 40 points tall. Some
 // larger (like 'm' being 30p wide) some narrower ('i' when end of word
@@ -17,6 +19,9 @@
 // (like lowercase 'g') to have a descent of 10 points.
 //
 // Example usage:
+//
+//   #define FNT_IMPLEMENTATION
+//   #include "fnt.h"
 //
 //   #define PAGE_WIDTH 1000
 //   #define PADDING 20
@@ -40,7 +45,7 @@
 //      p.x = PADDING - m.min_x;
 //      p.y = PADDING - m.min_y;
 //
-//      int max_x = p.x + PAGE_WIDTH
+//      int max_x = p.x + PAGE_WIDTH;
 //      fnt_layout(&p, str, max_x);
 //
 //      return data;
