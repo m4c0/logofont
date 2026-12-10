@@ -725,7 +725,8 @@ static inline int fnt_is_latin_letter(const char * str) {
   if (uni == 0xFFFD) return 0;
   if (uni >= 'A' && uni <= 'Z') return 1;
   if (uni >= 'a' && uni <= 'z') return 1;
-  if ((uni & 0xC0) == 0xC0) return 1;
+
+  if ((uni & 0xFFFFFFC0) == 0xC0) return (uni != 0xD7 && uni != 0xF7); // multiply/divide signs
 
   return 0;
 }
