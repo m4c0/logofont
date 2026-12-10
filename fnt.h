@@ -729,9 +729,6 @@ static int fnt_layout_strong(fnt_pen_t * p, const char ** str) {
   while (*str) {
     int uni = fnt_decode_utf8(str);
 
-    if (uni >= 'a' && uni <= 'z') uni ^= 0x20;
-    if ((uni & 0xE0) == 0xE0) uni ^= 0x20;
-
     switch (uni) {
       default: fnt_invalid(p); break;
 
