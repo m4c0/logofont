@@ -710,7 +710,8 @@ static int fnt_decode_utf8(const char ** str) {
   int res = a;
   for (int i = 0; i < n; i++) {
     unsigned char a = *(*str)++;
-    if ((a & 0xC0) != 0x80) return 0;
+    if (a == 0) return 0xFFFD;
+    if ((a & 0xC0) != 0x80) return 0xFFFD;
     res = (res << 6) | (a & ~0xC0);
   }
   return res;
@@ -718,6 +719,7 @@ static int fnt_decode_utf8(const char ** str) {
 static inline int fnt_is_latin_letter(const char * str) {
   int uni = fnt_decode_utf8(&str);
 
+  if (uni == 0xFFFD) return 0;
   if (uni >= 'A' && uni <= 'Z') return 1;
   if (uni >= 'a' && uni <= 'z') return 1;
   if ((uni & 0xC0) == 0xC0) return 1;
