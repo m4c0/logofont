@@ -104,7 +104,7 @@ void fnt_pen_new(fnt_pen_t * pen, fnt_pen_fn_t fn, void * ptr) {
 }
 
 static inline double fnt_d2r(double a) {
-  return (a * 3.141592658979323) / 180.;
+  return (a * 3.14159265358979323846) / 180.;
 }
 static inline void fnt_pen_m(fnt_pen_t * p, double d) {
   p->x += cos(fnt_d2r(p->angle)) * d;
