@@ -710,7 +710,10 @@ static int fnt_decode_utf8(const char ** str) {
   int res = a;
   for (int i = 0; i < n; i++) {
     unsigned char a = *(*str)++;
-    if (a == 0) return 0xFFFD;
+    if (a == 0) {
+      (*str)--;
+      return 0xFFFD;
+    }
     if ((a & 0xC0) != 0x80) return 0xFFFD;
     res = (res << 6) | (a & ~0xC0);
   }
