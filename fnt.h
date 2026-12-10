@@ -697,50 +697,34 @@ static int fnt_decode_utf8(const char ** str) {
   if (a < 0xc2) return 0xFFFD;
   if (a > 0xf4) return 0xFFFD;
 
-  unsigned char b = **str;
+  unsigned char b = (*str)[0];
   if (b < 0x80) return 0xFFFD;
   if (b > 0xbf) return 0xFFFD;
-  ++*str;
 
   int res = ((a & ~0xE0) << 6) | (b & ~0xC0);
-  if (a < 0xe0) return res; 
+  if (a < 0xe0) return (*str += 1, res);
 
-  unsigned char c = **str;
-  if (c < 0x80) return 0xFFFD;
-  if (c > 0xbf) return 0xFFFD;
-  ++*str;
+  // early checks for "maximal subpart" compliance
+  if (a == 0xe0 && b < 0xa0) return 0xFFFD;
+  if (a == 0xed && b > 0x9f) return 0xFFFD;
+  if (a == 0xf0 && b < 0x90) return 0xFFFD;
+  if (a == 0xf4 && b > 0x8f) return 0xFFFD;
+
+  unsigned char c = (*str)[1];
+  if (c < 0x80) return (*str += 1, 0xFFFD);
+  if (c > 0xbf) return (*str += 1, 0xFFFD);
 
   res = ((a & ~0xF0) << 12) | ((b & ~0xC0) << 6) | (c & ~0xC0);
 
-  if (a == 0xe0) {
-    if (b < 0xa0) return 0xFFFD;
-    return res;
-  }
-  if (a < 0xed) return res;
-  if (a == 0xed) {
-    if (b > 0x9f) return 0xFFFD;
-    return res;
-  }
-  if (a < 0xf0) return res;
+  if (a < 0xf0) return (*str += 2, res);
 
-  unsigned char d = **str;
-  if (d < 0x80) return 0xFFFD;
-  if (d > 0xbf) return 0xFFFD;
-  ++*str;
+  unsigned char d = (*str)[2];
+  if (d < 0x80) return (*str += 2, 0xFFFD);
+  if (d > 0xbf) return (*str += 2, 0xFFFD);
 
   res = ((a & ~0xF8) << 18) | ((b & ~0xC0) << 12) | ((c & ~0xC0) << 6) | (d & ~0xC0);
 
-  if (a == 0xf0) {
-    if (b < 0x90) return 0xFFFD;
-    return res;
-  }
-  if (a < 0xf4) return res;
-  if (a == 0xf4) {
-    if (b > 0x8f) return 0xFFFD;
-    return res;
-  }
-
-  return 0xFFFD;
+  return (*str += 3, res);
 }
 static inline int fnt_is_latin_letter(const char * str) {
   int uni = fnt_decode_utf8(&str);
