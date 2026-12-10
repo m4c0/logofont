@@ -338,6 +338,16 @@ static void fnt_r_uc(fnt_pen_t * p) {
   LF(40); RF(20); RF(20); LF(-20); M(10);
   R(-63); F(22.36068); R(63); M(10);
 }
+static void fnt_s_uc(fnt_pen_t * p) {
+  F(15); LF(20); LF(15); RF(20); RF(15);
+  RM(40); LM(10);
+}
+static void fnt_t_uc(fnt_pen_t * p) {
+  LM(35); M(5); RF(20); RM(5);
+  M(35); RM(10); RF(40);
+  M(-40); RM(20);
+  // TODO: kern T differently if followed by lowercase
+}
 static void fnt_u_uc(fnt_pen_t * p) {
   LM(40); F(-40); RF(20); LF(40); M(-40); RM(10);
 }
@@ -737,6 +747,8 @@ static int fnt_layout_strong(fnt_pen_t * p, const char ** str) {
       case 'P': fnt_p_uc(p); break;
       case 'Q': fnt_q_uc(p); break;
       case 'R': fnt_r_uc(p); break;
+      case 'S': fnt_s_uc(p); break;
+      case 'T': fnt_t_uc(p); break;
       case 'U': fnt_u_uc(p); break;
 
       case 'a': fnt_a(p); break;
