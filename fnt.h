@@ -552,6 +552,12 @@ static void fnt_z(fnt_pen_t * p) {
   fnt_pen_m(p,   10);
 }
 
+static void fnt_c_cedil_uc(fnt_pen_t * p) {
+  fnt_c_uc(p);
+  fnt_pen_m(p, -20);
+  fnt_comma(p);
+  fnt_pen_m(p, 5);
+}
 static void fnt_c_cedil(fnt_pen_t * p) {
   fnt_c(p);
   fnt_pen_m(p, -20);
@@ -741,6 +747,8 @@ static int fnt_layout_strong(fnt_pen_t * p, const char ** str) {
       case 'z': fnt_z(p); break;
 
       case 0xa0: fnt_space(p); break; // non-breaking space
+
+      case 0xc7: fnt_c_cedil_uc(p); break;
 
       case 0xe0: FNT_COMP(p, fnt_a, fnt_grave, 0); break;
       case 0xe1: FNT_COMP(p, fnt_a, fnt_acute, 0); break;
