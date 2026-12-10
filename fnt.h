@@ -107,11 +107,11 @@ void fnt_pen_new(fnt_pen_t * pen, fnt_pen_fn_t fn, void * ptr) {
 static inline double fnt_d2r(double a) {
   return (a * 3.141592658979323) / 180.;
 }
-static inline void fnt_pen_m(fnt_pen_t * p, int d) {
+static inline void fnt_pen_m(fnt_pen_t * p, double d) {
   p->x += cos(fnt_d2r(p->angle)) * d;
   p->y += sin(fnt_d2r(p->angle)) * d;
 }
-static inline void fnt_pen_f(fnt_pen_t * p, int d) {
+static inline void fnt_pen_f(fnt_pen_t * p, double d) {
   double tx = p->x + cos(fnt_d2r(p->angle)) * d;
   double ty = p->y + sin(fnt_d2r(p->angle)) * d;
   (p->line)(p->ptr, p->x, p->y, tx, ty);
@@ -333,6 +333,10 @@ static void fnt_p_uc(fnt_pen_t * p) {
 static void fnt_q_uc(fnt_pen_t * p) {
   F(20); LF(40); LF(20); LF(40);
   LM(15); LF(5); F(-10); M(5); RM(15);
+}
+static void fnt_r_uc(fnt_pen_t * p) {
+  LF(40); RF(20); RF(20); LF(-20); M(10);
+  R(-63); F(22.36068); R(63); M(10);
 }
 static void fnt_u_uc(fnt_pen_t * p) {
   LM(40); F(-40); RF(20); LF(40); M(-40); RM(10);
@@ -732,6 +736,7 @@ static int fnt_layout_strong(fnt_pen_t * p, const char ** str) {
       case 'O': fnt_o_uc(p); break;
       case 'P': fnt_p_uc(p); break;
       case 'Q': fnt_q_uc(p); break;
+      case 'R': fnt_r_uc(p); break;
       case 'U': fnt_u_uc(p); break;
 
       case 'a': fnt_a(p); break;
