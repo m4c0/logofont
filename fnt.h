@@ -146,6 +146,10 @@ static void fnt_space(fnt_pen_t * p) {
   fnt_pen_m(p, 20);
 }
 
+static void fnt_invalid(fnt_pen_t * p) {
+  F(10); LF(10); LF(10); LF(10); LM(20);
+}
+
 static void fnt_period(fnt_pen_t * p) {
   fnt_pen_f(p, 0);
   fnt_pen_m(p, 10);
@@ -629,14 +633,6 @@ static void fnt_tilde(fnt_pen_t * p) {
   fnt_pen_r(p,  90); fnt_pen_f(p, 5);
   fnt_pen_m(p, -5);
   fnt_pen_r(p, -90); fnt_pen_m(p, 10);
-}
-
-static void fnt_invalid(fnt_pen_t * p) {
-  fnt_pen_f(p, 10);
-  fnt_pen_r(p, 90); fnt_pen_f(p, 10);
-  fnt_pen_r(p, 90); fnt_pen_f(p, 10);
-  fnt_pen_r(p, 90); fnt_pen_f(p, 10);
-  fnt_pen_r(p, 90); fnt_pen_m(p, 20);
 }
 
 #undef F
