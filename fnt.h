@@ -53,7 +53,6 @@
 //
 // Note: this font is still under development. It currently targets Brazilian
 // Portuguese characters - i.e. latin alphabet plus a handful of accented
-// letters. But it still lacks a number of characters - mainly uppercase
 // letters.
 
 typedef struct fnt_metrics_s {
