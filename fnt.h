@@ -314,7 +314,7 @@ static void fnt_k_uc(fnt_pen_t * p) {
   RF(5); RF(20); LM(10);
 }
 static void fnt_l_uc(fnt_pen_t * p) {
-  LF(40); M(-40); RF(20); M(10);
+  LF(40); M(-40); RF(15); M(10);
 }
 static void fnt_m_uc(fnt_pen_t * p) {
   LF(40); RF(15);
