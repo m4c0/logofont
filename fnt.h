@@ -285,6 +285,19 @@ static void fnt_d_uc(fnt_pen_t * p) {
 static void fnt_e_uc(fnt_pen_t * p) {
   LF(40); RF(20); M(-20); RM(20); LF(15); M(-15); RM(20); LF(20); M(10);
 }
+static void fnt_f_uc(fnt_pen_t * p) {
+  LF(40); RF(20); M(-20);
+  RM(20); LF(15); M(-15);
+  RM(20); LM(30);
+}
+static void fnt_g_uc(fnt_pen_t * p) {
+  LM(40); RM(20);
+  F(-20); RF(40); LF(20); LF(20); RF(-10);
+  RM(20); LM(20);
+}
+static void fnt_h_uc(fnt_pen_t * p) {
+  LF(40); M(-20); RF(20); LM(20); F(-40); RM(10);
+}
 static void fnt_i_uc(fnt_pen_t * p) {
   F(10); M(-5); LF(40); RM(-5); F(10); RM(40); LM(10);
 }
@@ -679,6 +692,9 @@ static int fnt_layout_strong(fnt_pen_t * p, const char ** str) {
       case 'C': fnt_c_uc(p); break;
       case 'D': fnt_d_uc(p); break;
       case 'E': fnt_e_uc(p); break;
+      case 'F': fnt_f_uc(p); break;
+      case 'G': fnt_g_uc(p); break;
+      case 'H': fnt_h_uc(p); break;
       case 'I': fnt_i_uc(p); break;
       case 'O': fnt_o_uc(p); break;
       case 'U': fnt_u_uc(p); break;
