@@ -565,22 +565,22 @@ static void fnt_c_cedil(fnt_pen_t * p) {
   fnt_pen_m(p, 5);
 }
 
-static void fnt_comp_in(fnt_pen_t * p) {
+static void fnt_comp_in(fnt_pen_t * p, int h) {
   fnt_pen_m(p, -30);
-  fnt_pen_r(p,  90); fnt_pen_m(p, 40);
+  fnt_pen_r(p,  90); fnt_pen_m(p, h);
   fnt_pen_r(p, -90);
 }
-static void fnt_comp_out(fnt_pen_t * p) {
-  fnt_pen_r(p, -90); fnt_pen_m(p, 40);
+static void fnt_comp_out(fnt_pen_t * p, int h) {
+  fnt_pen_r(p, -90); fnt_pen_m(p, h);
   fnt_pen_r(p,  90);
 }
-#define FNT_COMP(p, k, c, n) do { \
-  k(p);             \
-  fnt_comp_in(p);   \
-  fnt_pen_m(p, n);  \
-  c(p);             \
-  fnt_pen_m(p, -n); \
-  fnt_comp_out(p);  \
+#define FNT_COMP(p, k, c, n, h) do {   \
+  k(p);                                \
+  fnt_comp_in(p, h);                   \
+  fnt_pen_m(p, n);                     \
+  c(p);                                \
+  fnt_pen_m(p, -n);                    \
+  fnt_comp_out(p, h);                  \
 } while (0)
 
 static void fnt_acute(fnt_pen_t * p) {
@@ -748,27 +748,45 @@ static int fnt_layout_strong(fnt_pen_t * p, const char ** str) {
 
       case 0xa0: fnt_space(p); break; // non-breaking space
 
+      case 0xc0: FNT_COMP(p, fnt_a_uc, fnt_grave, 0, 50); break;
+      case 0xc1: FNT_COMP(p, fnt_a_uc, fnt_acute, 0, 50); break;
+      case 0xc2: FNT_COMP(p, fnt_a_uc, fnt_circ,  0, 50); break;
+      case 0xc3: FNT_COMP(p, fnt_a_uc, fnt_tilde, 0, 50); break;
       case 0xc7: fnt_c_cedil_uc(p); break;
+      case 0xc8: FNT_COMP(p, fnt_e_uc, fnt_grave, 0, 50); break;
+      case 0xc9: FNT_COMP(p, fnt_e_uc, fnt_acute, 0, 50); break;
+      case 0xca: FNT_COMP(p, fnt_e_uc, fnt_circ,  0, 50); break;
+      case 0xcc: FNT_COMP(p, fnt_i_uc, fnt_grave, 5, 50); break;
+      case 0xcd: FNT_COMP(p, fnt_i_uc, fnt_acute, 5, 50); break;
+      case 0xce: FNT_COMP(p, fnt_i_uc, fnt_circ,  5, 50); break;
+      // case 0xd1: FNT_COMP(p, fnt_n_uc, fnt_tilde, 0, 50); break;
+      case 0xd2: FNT_COMP(p, fnt_o_uc, fnt_grave, 0, 50); break;
+      case 0xd3: FNT_COMP(p, fnt_o_uc, fnt_acute, 0, 50); break;
+      case 0xd4: FNT_COMP(p, fnt_o_uc, fnt_circ,  0, 50); break;
+      case 0xd5: FNT_COMP(p, fnt_o_uc, fnt_tilde, 0, 50); break;
+      case 0xd9: FNT_COMP(p, fnt_u_uc, fnt_grave, 0, 50); break;
+      case 0xda: FNT_COMP(p, fnt_u_uc, fnt_acute, 0, 50); break;
+      case 0xdb: FNT_COMP(p, fnt_u_uc, fnt_circ,  0, 50); break;
 
-      case 0xe0: FNT_COMP(p, fnt_a, fnt_grave, 0); break;
-      case 0xe1: FNT_COMP(p, fnt_a, fnt_acute, 0); break;
-      case 0xe2: FNT_COMP(p, fnt_a, fnt_circ,  0); break;
-      case 0xe3: FNT_COMP(p, fnt_a, fnt_tilde, 0); break;
+      case 0xe0: FNT_COMP(p, fnt_a, fnt_grave, 0, 40); break;
+      case 0xe1: FNT_COMP(p, fnt_a, fnt_acute, 0, 40); break;
+      case 0xe2: FNT_COMP(p, fnt_a, fnt_circ,  0, 40); break;
+      case 0xe3: FNT_COMP(p, fnt_a, fnt_tilde, 0, 40); break;
       case 0xe7: fnt_c_cedil(p); break;
-      case 0xe8: FNT_COMP(p, fnt_e, fnt_grave, 0); break;
-      case 0xe9: FNT_COMP(p, fnt_e, fnt_acute, 0); break;
-      case 0xea: FNT_COMP(p, fnt_e, fnt_circ,  0); break;
-      case 0xec: FNT_COMP(p, fnt_i_accent, fnt_grave, 5); break;
-      case 0xed: FNT_COMP(p, fnt_i_accent, fnt_acute, 5); break;
-      case 0xee: FNT_COMP(p, fnt_i_accent, fnt_circ,  5); break;
-      case 0xf1: FNT_COMP(p, fnt_n, fnt_tilde, 0); break;
-      case 0xf2: FNT_COMP(p, fnt_o, fnt_grave, 0); break;
-      case 0xf3: FNT_COMP(p, fnt_o, fnt_acute, 0); break;
-      case 0xf4: FNT_COMP(p, fnt_o, fnt_circ,  0); break;
-      case 0xf5: FNT_COMP(p, fnt_o, fnt_tilde, 0); break;
-      case 0xf9: FNT_COMP(p, fnt_u, fnt_grave, 0); break;
-      case 0xfa: FNT_COMP(p, fnt_u, fnt_acute, 0); break;
-      case 0xfb: FNT_COMP(p, fnt_u, fnt_circ,  0); break;
+      case 0xe8: FNT_COMP(p, fnt_e, fnt_grave, 0, 40); break;
+      case 0xe9: FNT_COMP(p, fnt_e, fnt_acute, 0, 40); break;
+      case 0xea: FNT_COMP(p, fnt_e, fnt_circ,  0, 40); break;
+      case 0xec: FNT_COMP(p, fnt_i_accent, fnt_grave, 5, 40); break;
+      case 0xed: FNT_COMP(p, fnt_i_accent, fnt_acute, 5, 40); break;
+      case 0xee: FNT_COMP(p, fnt_i_accent, fnt_circ,  5, 40); break;
+      case 0xf1: FNT_COMP(p, fnt_n, fnt_tilde, 0, 40); break;
+      case 0xf2: FNT_COMP(p, fnt_o, fnt_grave, 0, 40); break;
+      case 0xf3: FNT_COMP(p, fnt_o, fnt_acute, 0, 40); break;
+      case 0xf4: FNT_COMP(p, fnt_o, fnt_circ,  0, 40); break;
+      case 0xf5: FNT_COMP(p, fnt_o, fnt_tilde, 0, 40); break;
+      case 0xf9: FNT_COMP(p, fnt_u, fnt_grave, 0, 40); break;
+      case 0xfa: FNT_COMP(p, fnt_u, fnt_acute, 0, 40); break;
+      case 0xfb: FNT_COMP(p, fnt_u, fnt_circ,  0, 40); break;
     }
   }
 
