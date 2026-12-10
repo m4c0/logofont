@@ -869,6 +869,8 @@ static int fnt_layout_strong(fnt_pen_t * p, const char ** str) {
 }
 static void fnt_dummy(void * bmp, int x1, int y1, int x2, int y2) {}
 void fnt_layout(fnt_pen_t * p, const char * str, int max_x) {
+  // TODO: assert p->line
+
   int sx = p->x;
   while (*str) {
     if (max_x > 0) {
