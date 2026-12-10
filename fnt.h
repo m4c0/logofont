@@ -15,7 +15,7 @@
 // larger (like 'm' being 30p wide) some narrower ('i' when end of word
 // measures zero).
 //
-// Line height is set to 70 currently. You should expect certain characters
+// Line height is set to 75 currently. You should expect certain characters
 // (like lowercase 'g') to have a descent of 10 points.
 //
 // Example usage:
@@ -83,7 +83,7 @@ void fnt_pen_new(fnt_pen_t * pen, fnt_pen_fn_t fn, void * ptr);
 ///   past `max_x` and the pen has moved from the starting X position, the
 ///   pen wraps before drawing the segment; a segment that still overflows
 ///   after wrapping is drawn past `max_x`.
-/// - Newlines: Advance Y by 70 and reset X to the starting position.
+/// - Newlines: Advance Y by 75 and reset X to the starting position.
 /// - Spaces: Advance the pen by 20 without invoking the line callback.
 /// - Other characters: Render one glyph; unsupported input renders an
 ///   invalid-character glyph.
@@ -880,7 +880,7 @@ void fnt_layout(fnt_pen_t * p, const char * str, int max_x) {
 
       // Did we advance AND it overflows AND we are not at the start of line
       if (next != str && tmp_p.x >= max_x && (int)p->x != sx) {
-        p->y += 70;
+        p->y += 75;
         p->x = sx;
         continue;
       }
@@ -889,7 +889,7 @@ void fnt_layout(fnt_pen_t * p, const char * str, int max_x) {
     switch (fnt_layout_strong(p, &str)) {
       case -1: return;
       case 0: {
-        p->y += 70;
+        p->y += 75;
         p->x = sx;
         break;
       }
