@@ -690,34 +690,57 @@ static void fnt_tilde(fnt_pen_t * p) {
 #undef RM
 
 static int fnt_decode_utf8(const char ** str) {
-  unsigned char a = *(*str)++;
-  if ((a & 0x80) == 0) return a;
+  // https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-3/#G27506
+  unsigned char a = **str;
+  if (a) ++*str;
+  if (a < 0x80) return a;
+  if (a < 0xc2) return 0xFFFD;
+  if (a > 0xf4) return 0xFFFD;
 
-  int n = 0;
-  if ((a & 0xE0) == 0xC0) {
-    n = 1;
-    a &= ~0xE0;
-  } else if ((a & 0xF0) == 0xE0) {
-    n = 2;
-    a &= ~0xF0;
-  } else if ((a & 0xF8) == 0xF0) {
-    n = 3;
-    a &= ~0xF8;
-  } else {
-    return 0xFFFD;
+  unsigned char b = **str;
+  if (b < 0x80) return 0xFFFD;
+  if (b > 0xbf) return 0xFFFD;
+  ++*str;
+
+  int res = ((a & ~0xE0) << 6) | (b & ~0xC0);
+  if (a < 0xe0) return res; 
+
+  unsigned char c = **str;
+  if (c < 0x80) return 0xFFFD;
+  if (c > 0xbf) return 0xFFFD;
+  ++*str;
+
+  res = ((a & ~0xF0) << 12) | ((b & ~0xC0) << 6) | (c & ~0xC0);
+
+  if (a == 0xe0) {
+    if (b < 0xa0) return 0xFFFD;
+    return res;
+  }
+  if (a < 0xed) return res;
+  if (a == 0xed) {
+    if (b > 0x9f) return 0xFFFD;
+    return res;
+  }
+  if (a < 0xf0) return res;
+
+  unsigned char d = **str;
+  if (d < 0x80) return 0xFFFD;
+  if (d > 0xbf) return 0xFFFD;
+  ++*str;
+
+  res = ((a & ~0xF8) << 18) | ((b & ~0xC0) << 12) | ((c & ~0xC0) << 6) | (d & ~0xC0);
+
+  if (a == 0xf0) {
+    if (b < 0x90) return 0xFFFD;
+    return res;
+  }
+  if (a < 0xf4) return res;
+  if (a == 0xf4) {
+    if (b > 0x8f) return 0xFFFD;
+    return res;
   }
 
-  int res = a;
-  for (int i = 0; i < n; i++) {
-    unsigned char a = *(*str)++;
-    if (a == 0) {
-      (*str)--;
-      return 0xFFFD;
-    }
-    if ((a & 0xC0) != 0x80) return 0xFFFD;
-    res = (res << 6) | (a & ~0xC0);
-  }
-  return res;
+  return 0xFFFD;
 }
 static inline int fnt_is_latin_letter(const char * str) {
   int uni = fnt_decode_utf8(&str);
