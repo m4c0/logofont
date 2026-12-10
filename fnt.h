@@ -823,7 +823,7 @@ static int fnt_layout_strong(fnt_pen_t * p, const char ** str) {
       case 0xcc: FNT_COMP(p, fnt_i_uc, fnt_grave, 5, 50); break;
       case 0xcd: FNT_COMP(p, fnt_i_uc, fnt_acute, 5, 50); break;
       case 0xce: FNT_COMP(p, fnt_i_uc, fnt_circ,  5, 50); break;
-      // case 0xd1: FNT_COMP(p, fnt_n_uc, fnt_tilde, 0, 50); break;
+      case 0xd1: FNT_COMP(p, fnt_n_uc, fnt_tilde, 0, 50); break;
       case 0xd2: FNT_COMP(p, fnt_o_uc, fnt_grave, 0, 50); break;
       case 0xd3: FNT_COMP(p, fnt_o_uc, fnt_acute, 0, 50); break;
       case 0xd4: FNT_COMP(p, fnt_o_uc, fnt_circ,  0, 50); break;
